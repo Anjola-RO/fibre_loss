@@ -1,12 +1,8 @@
-#!/usr/bin/env python3
-"""
 Fiber Network Loss Calculator
 - Computes total link loss and PASS/FAIL versus a budget.
 """
-
 from dataclasses import dataclass
 
-# Typical attenuation defaults (you can change these)
 ATTENUATION_DB_PER_KM = {
     1310: 0.35,
     1490: 0.25,
@@ -23,7 +19,7 @@ class FiberLinkInputs:
     splice_loss_db: float = 0.10
     connector_count: int = 2
     connector_loss_db: float = 0.50
-    extra_loss_db: float = 0.00   # margin, splitters, patch panels, aging, etc.
+    extra_loss_db: float = 0.00   
     budget_db: float = 3.00
 
 def calc_total_loss_db(x: FiberLinkInputs) -> float:
@@ -56,7 +52,6 @@ def main():
     length_km = float(input("Fiber length (km): ").strip())
     wavelength_nm = int(input("Wavelength (nm) [1310/1490/1550/1625] (default 1550): ") or "1550")
 
-    # Optional: override attenuation
     att_in = input("Attenuation (dB/km) [enter to use typical default]: ").strip()
     attenuation = float(att_in) if att_in else None
 
@@ -84,7 +79,7 @@ def main():
     total = calc_total_loss_db(x)
     ok, margin = pass_fail(total, x.budget_db)
 
-    # Breakdown
+   
     alpha_used = x.attenuation_db_per_km or ATTENUATION_DB_PER_KM.get(x.wavelength_nm, float("nan"))
     fiber_loss = x.length_km * alpha_used
     splice_loss = x.splice_count * x.splice_loss_db
@@ -104,3 +99,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
